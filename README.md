@@ -117,4 +117,6 @@ Flash at your own risk. This kernel is tested on one device with one ROM; your s
 
 Built and maintained by **SaeedX302** · TSun Studio
 
+XDA thread: https://xdaforums.com/t/kernel-miui-14-sweet-dvstrg-based-kernel-with-kernelsu-next-v3-4-0-legacy-33294-susfs-v2-1-0.4814374/
+
 </div>
