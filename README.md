@@ -46,14 +46,13 @@ SHA256: `f9fa3a785428b77ffa258a8e581aa5159b0a7f0fcf911c826e24da6b220defa5`
 1. **Back up first.** In OrangeFox/TWRP, back up **Boot** and **DTBO**. Keep the backup somewhere safe — that is your rollback.
 2. Flash the zip in OrangeFox/TWRP (AnyKernel3 — it flashes boot + dtb + dtbo itself). The zip is unsigned, which is normal for AnyKernel3.
 3. Reboot to system. First boot may take a little longer than usual.
-4. Install the matching manager: **`KernelSU_Next_v3.4.0-spoofed_33294-release.apk`** from the [KernelSU-Next v3.4.0 release](https://github.com/KernelSU-Next/KernelSU-Next/releases) (scroll to v3.4.0 — do **not** take the latest release).
+4. Install the matching manager: **`KernelSU_Next_v3.4.0-spoofed_33294-release.apk`** from the [KernelSU-Next v3.4.0 release](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.0/KernelSU_Next_v3.4.0-spoofed_33294-release.apk) (scroll to v3.4.0 — do **not** take the latest release).
 5. Open the manager and confirm it shows **v3.4.0-legacy (33294)**, **Manual** hook and **SuSFS v2.1.0**.
 
 ### ⚠️ Important
 
-- **Never install the v3.4.2 (33355) manager** or tap the "new version available" upgrade banner in the app. v3.4.2 cannot work on a 4.14 kernel.
+- **Never install the "new available version". Other then v3.4.0 cannot work on a 4.14 kernel.
 - Manager and driver versions must match — 33294 manager with this 33294 kernel.
-- Uninstall your old v3.2.0 manager after upgrading; it will show "Unsupported" against the new driver. That is expected.
 - MIUI 14 / Android 13 only. Do not flash on AOSP ROMs or other devices.
 - If anything goes wrong, restore your Boot + DTBO backup in recovery and reinstall the old manager.
 
@@ -85,7 +84,7 @@ Note: the shipped kernel reports driver version **33294** because it was built w
 - [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) team — root driver
 - [sidex15 / SuSFS](https://gitlab.com/simonpunk/susfs4ksu) — SuSFS
 - [osm0sis](https://github.com/osm0sis) — AnyKernel3
-
+- [Saeedx302](https://github.com/osm0sis) — maintained
 ## Disclaimer
 
 Flash at your own risk. This kernel is tested on one device with one ROM; your setup may differ. Always keep a Boot + DTBO backup and know how to restore it before flashing. Nobody is responsible for a bricked phone but the person holding it.
