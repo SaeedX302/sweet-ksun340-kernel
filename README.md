@@ -14,6 +14,8 @@
 
 A custom build of the [DVSTRG kernel](https://github.com/devestrog/android_kernel_xiaomi_sm6150) (v23.2 base) with the KernelSU-Next driver updated from **v3.2.0-legacy** to **v3.4.0-legacy (33294)** — the last KernelSU-Next version that still supports the manual hook on 4.14 NON-GKI kernels — with **SuSFS v2.1.0** ported on top.
 
+Looking for a **Redmi Note 10 Pro (sweet) kernel with KernelSU-Next and SuSFS for MIUI 14**? Ready-made MIUI kernels for this phone top out at KernelSU-Next v3.2.0. This is a tested, flashable **AnyKernel3 zip** that brings the newest possible KernelSU-Next (**v3.4.0-legacy, 33294, manual hook**) plus **SuSFS v2.1.0** to the Redmi Note 10 Pro / Note 10 Pro Max (sweet / sweetin) on MIUI 14 / Android 13 — root hiding with SuSFS, Zygisk Next support, SELinux Enforcing.
+
 > **Why v3.4.0 and not newer?** KernelSU-Next v3.4.1+ dropped the manual hook. Its new arm64 hook needs kernel 4.19+, so it can never run on this phone's 4.14 kernel. v3.4.0-legacy is the ceiling for sweet — and this build gets you there.
 
 ## Tested on
@@ -78,6 +80,26 @@ make ARCH=arm64 O=../build-out -j$(nproc)
 ```
 
 Note: the shipped kernel reports driver version **33294** because it was built with the SuSFS port uncommitted (KernelSU version = 30000 + commit count + 289). Building the committed tree as-is reports 33296; use `KSU_VERSION_OVERRIDE=33294` if you want an exact match with the release manager.
+
+## FAQ
+
+**Which is the latest KernelSU-Next for Redmi Note 10 Pro?**
+v3.4.0-legacy (33294). Newer versions (v3.4.1, v3.4.2 / 33355) dropped the manual hook and require kernel 4.19+, so they cannot work on sweet's 4.14 NON-GKI kernel.
+
+**Does this kernel have SuSFS?**
+Yes — SuSFS v2.1.0, supported and shown as such in the KernelSU-Next manager, for root hiding on MIUI 14.
+
+**Which ROMs does it work on?**
+MIUI 14 / Android 13 (tested on MIUI Global 14.0.8.0 TKFMIXM). Not for AOSP ROMs.
+
+**Which manager app do I install?**
+KernelSU-Next v3.4.0-spoofed (33294) — the version must match the driver. Do not install v3.4.2.
+
+**Will my modules and superusers survive?**
+Yes. They live in `/data/adb`, which flashing a kernel does not touch. Verified on a real device: 18 superusers, 5 modules, Zygisk Next working after the flash.
+
+**How do I go back?**
+Restore your Boot + DTBO backup in OrangeFox/TWRP and reinstall your previous manager.
 
 ## Credits
 
